@@ -142,6 +142,37 @@ class MigrationTest {
     }
 
     @Test
+    fun migrate6To7_replacesOldColors() {
+        helper.createDatabase("test_db_6_7", 6).apply {
+            fun insert(name: String, color: Int) = execSQL(
+                "INSERT INTO workouts (name, completionCount, totalDurationSeconds, color) " +
+                    "VALUES ('$name', 0, 0, $color)",
+            )
+            insert("Blue", 0xFF2196F3.toInt())
+            insert("Brown", 0xFF795548.toInt())
+            insert("Orange", 0xFFFF9800.toInt())
+            insert("Custom", 12345)
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate("test_db_6_7", 7, true, AppDatabase.MIGRATION_6_7)
+
+        val cursor = db.query("SELECT name, color FROM workouts")
+        val colors = mutableMapOf<String, Int>()
+        while (cursor.moveToNext()) {
+            colors[cursor.getString(0)] = cursor.getInt(1)
+        }
+        cursor.close()
+
+        assertEquals(0xFF0087F3.toInt(), colors["Blue"])
+        assertEquals(0xFFFF3D00.toInt(), colors["Brown"])
+        assertEquals(0xFFFF9800.toInt(), colors["Orange"])
+        assertEquals(12345, colors["Custom"])
+
+        db.close()
+    }
+
+    @Test
     fun migrateAll() {
         helper.createDatabase("test_db_all", 1).apply {
             execSQL("INSERT INTO workouts (name) VALUES ('Full Migration')")
@@ -154,13 +185,14 @@ class MigrationTest {
 
         val db = helper.runMigrationsAndValidate(
             "test_db_all",
-            6,
+            7,
             true,
             AppDatabase.MIGRATION_1_2,
             AppDatabase.MIGRATION_2_3,
             AppDatabase.MIGRATION_3_4,
             AppDatabase.MIGRATION_4_5,
             AppDatabase.MIGRATION_5_6,
+            AppDatabase.MIGRATION_6_7,
         )
 
         val workoutCursor = db.query(
@@ -170,7 +202,7 @@ class MigrationTest {
         assertEquals("Full Migration", workoutCursor.getString(0))
         assertEquals(0, workoutCursor.getInt(1))
         assertEquals(0L, workoutCursor.getLong(2))
-        assertEquals(0xFF2196F3.toInt(), workoutCursor.getInt(3))
+        assertEquals(0xFF0087F3.toInt(), workoutCursor.getInt(3))
         workoutCursor.close()
 
         val exerciseCursor = db.query(

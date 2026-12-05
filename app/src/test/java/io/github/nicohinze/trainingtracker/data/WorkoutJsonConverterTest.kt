@@ -271,7 +271,7 @@ class WorkoutJsonConverterTest {
 
     @Test
     fun roundtrip_preservesColor() {
-        val color = 0xFF4CAF50.toInt()
+        val color = 0xFF00AF07.toInt()
         val workout = Workout(name = "Green", color = color)
         val input = listOf(workoutWithDetails(workout))
 
@@ -304,15 +304,34 @@ class WorkoutJsonConverterTest {
     @Test
     fun roundtrip_multipleWorkoutsPreserveDifferentColors() {
         val input = listOf(
-            workoutWithDetails(Workout(name = "Blue", color = 0xFF2196F3.toInt())),
-            workoutWithDetails(Workout(name = "Red", color = 0xFFF44336.toInt())),
+            workoutWithDetails(Workout(name = "Blue", color = 0xFF0087F3.toInt())),
+            workoutWithDetails(Workout(name = "Red", color = 0xFFF41100.toInt())),
         )
 
         val json = WorkoutJsonConverter.toJson(input)
         val result = WorkoutJsonConverter.fromJson(json)
 
-        assertEquals(0xFF2196F3.toInt(), result[0].workout.color)
-        assertEquals(0xFFF44336.toInt(), result[1].workout.color)
+        assertEquals(0xFF0087F3.toInt(), result[0].workout.color)
+        assertEquals(0xFFF41100.toInt(), result[1].workout.color)
+    }
+
+    @Test
+    fun fromJson_legacyColors_areReplaced() {
+        val json =
+            """
+            {
+              "workouts": [
+                { "name": "Blue", "color": ${0xFF2196F3.toInt()}, "exercises": [] },
+                { "name": "Brown", "color": ${0xFF795548.toInt()}, "exercises": [] },
+                { "name": "Orange", "color": ${0xFFFF9800.toInt()}, "exercises": [] }
+              ]
+            }
+            """.trimIndent()
+
+        val result = WorkoutJsonConverter.fromJson(json)
+        assertEquals(0xFF0087F3.toInt(), result[0].workout.color)
+        assertEquals(0xFFFF3D00.toInt(), result[1].workout.color)
+        assertEquals(0xFFFF9800.toInt(), result[2].workout.color)
     }
 
     @Test

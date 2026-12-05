@@ -505,28 +505,28 @@ private fun WorkoutListContentPreview() {
                 name = "Push Day",
                 completionCount = 5,
                 totalDurationSeconds = 5 * 60 * 60 + 576,
-                color = WORKOUT_COLORS[0],
+                color = WORKOUT_COLORS.last(),
             ),
             Workout(
                 id = 2,
                 name = "Pull Day",
                 completionCount = 3,
                 totalDurationSeconds = 3 * 60 * 60 + 123,
-                color = WORKOUT_COLORS[1],
+                color = WORKOUT_COLORS[12],
             ),
             Workout(
                 id = 3,
                 name = "Leg Day",
                 completionCount = 0,
                 totalDurationSeconds = 0,
-                color = WORKOUT_COLORS[2],
+                color = WORKOUT_COLORS[7],
             ),
             Workout(
                 id = 4,
                 name = "All Day",
                 completionCount = 999,
                 totalDurationSeconds = 999 * 60 * 60 + 9999,
-                color = WORKOUT_COLORS[3],
+                color = WORKOUT_COLORS[20],
             ),
         ),
         onEditWorkout = {},
@@ -579,7 +579,7 @@ private fun WorkoutDialogEditPreview() {
     WorkoutDialogBody(
         name = "Push Day",
         onNameChange = {},
-        color = WORKOUT_COLORS[2],
+        color = WORKOUT_COLORS.last(),
         onColorChange = {},
     )
 }
@@ -588,7 +588,7 @@ private fun WorkoutDialogEditPreview() {
 @Composable
 private fun ColorPickerRowPreview() {
     ColorPickerRow(
-        selectedColor = WORKOUT_COLORS[2],
+        selectedColor = WORKOUT_COLORS[12],
         onColorSelected = {},
         modifier = Modifier.padding(16.dp),
     )

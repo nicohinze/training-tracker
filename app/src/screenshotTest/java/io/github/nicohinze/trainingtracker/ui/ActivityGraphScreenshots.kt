@@ -3,7 +3,6 @@ package io.github.nicohinze.trainingtracker.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.android.tools.screenshot.PreviewTest
-import io.github.nicohinze.trainingtracker.data.WORKOUT_COLORS
 import io.github.nicohinze.trainingtracker.data.Workout
 import io.github.nicohinze.trainingtracker.data.WorkoutCompletion
 import io.github.nicohinze.trainingtracker.ui.theme.TrainingTrackerTheme
@@ -16,9 +15,9 @@ private val SCREENSHOT_TODAY = LocalDate.of(2026, 8, 30)
 private val SCREENSHOT_NOW_MS = SCREENSHOT_TODAY.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
 private val sampleWorkouts = listOf(
-    Workout(id = 1, name = "Push Day", color = WORKOUT_COLORS[0]),
-    Workout(id = 2, name = "Pull Day", color = WORKOUT_COLORS[1]),
-    Workout(id = 3, name = "Leg Day", color = WORKOUT_COLORS[2]),
+    Workout(id = 1, name = "Push Day", color = 0xFF0087F3.toInt()), // Blue
+    Workout(id = 2, name = "Pull Day", color = 0xFF00AF07.toInt()), // Green
+    Workout(id = 3, name = "Leg Day", color = 0xFFF41100.toInt()), // Red
 )
 
 private fun sampleCompletions(): List<WorkoutCompletion> {
