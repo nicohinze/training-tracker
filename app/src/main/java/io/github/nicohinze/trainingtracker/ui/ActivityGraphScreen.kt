@@ -369,9 +369,9 @@ private fun ActivityGraphContentPreview() {
     val now = System.currentTimeMillis()
     val day = 24L * 60 * 60 * 1000
     val workouts = listOf(
-        Workout(id = 1, name = "Push Day", color = WORKOUT_COLORS[0]),
-        Workout(id = 2, name = "Pull Day", color = WORKOUT_COLORS[1]),
-        Workout(id = 3, name = "Leg Day", color = WORKOUT_COLORS[2]),
+        Workout(id = 1, name = "Push Day", color = WORKOUT_COLORS.last()),
+        Workout(id = 2, name = "Pull Day", color = WORKOUT_COLORS[12]),
+        Workout(id = 3, name = "Leg Day", color = WORKOUT_COLORS[7]),
     )
     val completions = buildList {
         for (weeksAgo in 0..8) {

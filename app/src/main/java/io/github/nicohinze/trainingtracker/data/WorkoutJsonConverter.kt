@@ -24,7 +24,9 @@ object WorkoutJsonConverter {
                 name = workoutObj.getString("name"),
                 completionCount = workoutObj.optInt("completionCount", 0),
                 totalDurationSeconds = workoutObj.optLong("totalDurationSeconds", 0),
-                color = workoutObj.optInt("color", DEFAULT_WORKOUT_COLOR),
+                color = workoutObj.optInt("color", DEFAULT_WORKOUT_COLOR).let {
+                    LEGACY_WORKOUT_COLOR_REPLACEMENTS[it] ?: it
+                },
             )
             val exercisesArray = workoutObj.optJSONArray("exercises") ?: JSONArray()
             val exercises = mutableListOf<Exercise>()

@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [Workout::class, Exercise::class, WorkoutCompletion::class], version = 6)
+@Database(entities = [Workout::class, Exercise::class, WorkoutCompletion::class], version = 7)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun workoutDao(): WorkoutDao
 
@@ -64,6 +64,14 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                LEGACY_WORKOUT_COLOR_REPLACEMENTS.forEach { (old, new) ->
+                    db.execSQL("UPDATE workouts SET color = ? WHERE color = ?", arrayOf<Any>(new, old))
+                }
+            }
+        }
+
         fun getDatabase(context: Context): AppDatabase = instance ?: synchronized(this) {
             instance ?: Room
                 .databaseBuilder(
@@ -76,6 +84,7 @@ abstract class AppDatabase : RoomDatabase() {
                     MIGRATION_3_4,
                     MIGRATION_4_5,
                     MIGRATION_5_6,
+                    MIGRATION_6_7,
                 ).build()
                 .also { instance = it }
         }

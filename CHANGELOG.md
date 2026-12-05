@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- More workout colours to choose from (25 instead of 10), sorted by hue in the colour picker
+- The workout colours are more saturated, and existing workouts are updated to the new colours
+- Brown and Blue Grey were replaced by brighter colours, and existing workouts with them now use Deep Orange and Light Blue
+- Workouts imported from JSON exports of older versions also get the new colours
+
 ## [1.4.0] - 2026-11-19
 
 ### Added
